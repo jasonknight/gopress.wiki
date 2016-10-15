@@ -3,12 +3,12 @@ Here is an example of how to create a Post via the direct method:
 ```go
 a, err := NewMysqlAdapterEx(`../gopress.db.yml`)
 if err != nil {
-	t.Errorf(`could not load ../gopress.db.yml %s`, err)
+	// handle error
 	return
 }
 file, err := os.OpenFile("adapter.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 if err != nil {
-	t.Errorf("Failed to open log file %s", err)
+	//handle error
 }
 a.SetLogs(file)
 model := NewPost(a)
