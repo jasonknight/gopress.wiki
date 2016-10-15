@@ -66,4 +66,23 @@ if err != nil {
 }
 _, err = o.Create()
 ```
+A DBValue is an interface, one is provided with the Adapter:
 
+```go
+type DBValue interface {
+	AsInt() (int, error)
+	AsInt32() (int32, error)
+	AsInt64() (int64, error)
+	AsFloat32() (float32, error)
+	AsFloat64() (float64, error)
+	AsString() (string, error)
+	AsDateTime() (*DateTime, error)
+	SetInternalValue(string, string)
+}
+
+type MysqlValue struct {
+	_v       string
+	_k       string
+	_adapter Adapter
+}
+```
