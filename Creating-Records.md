@@ -85,4 +85,52 @@ type MysqlValue struct {
 	_k       string
 	_adapter Adapter
 }
+
+func (v *MysqlValue) SetInternalValue(key, value string) {
+	v._v = value
+	v._k = key
+
+}
+func (v *MysqlValue) AsString() (string, error) {
+	return v._v, nil
+}
+func (v *MysqlValue) AsInt() (int, error) {
+	i, err := strconv.ParseInt(v._v, 10, 32)
+	return int(i), err
+}
+func (v *MysqlValue) AsInt32() (int32, error) {
+	i, err := strconv.ParseInt(v._v, 10, 32)
+	return int32(i), err
+}
+func (v *MysqlValue) AsInt64() (int64, error) {
+	i, err := strconv.ParseInt(v._v, 10, 64)
+	return i, err
+}
+func (v *MysqlValue) AsFloat32() (float32, error) {
+	i, err := strconv.ParseFloat(v._v, 32)
+	if err != nil {
+		return 0.0, err
+	}
+	return float32(i), err
+}
+func (v *MysqlValue) AsFloat64() (float64, error) {
+	i, err := strconv.ParseFloat(v._v, 64)
+	if err != nil {
+		return 0.0, err
+	}
+	return i, err
+}
+
+func (v *MysqlValue) AsDateTime() (*DateTime, error) {
+	dt := NewDateTime(v._adapter)
+	err := dt.FromString(v._v)
+	if err != nil {
+		return &DateTime{}, err
+	}
+	return dt, nil
+}
+
+func NewMysqlValue(a Adapter) *MysqlValue {
+	return &MysqlValue{_adapter: a}
+}
 ```
