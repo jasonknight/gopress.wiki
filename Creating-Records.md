@@ -1,4 +1,4 @@
-Here is an example of how to create a Post:
+Here is an example of how to create a Post via the direct method:
 
 ```go
 a, err := NewMysqlAdapterEx(`../gopress.db.yml`)
@@ -37,3 +37,45 @@ model.CommentCount = int64(randomInteger())
 
 _, err = model.Create()
 ```
+
+Creating it from a map of DBValues:
+
+```go
+a := NewMysqlAdapter("wp_")
+o := NewPost(a)
+m := make(map[string]DBValue)
+m["ID"] = a.NewDBValue()
+m["ID"].SetInternalValue("ID", strconv.Itoa(999))
+m["post_author"] = a.NewDBValue()
+m["post_author"].SetInternalValue("post_author", strconv.Itoa(999))
+...
+m["post_content"] = a.NewDBValue()
+m["post_content"].SetInternalValue("post_content", "AString")
+m["post_title"] = a.NewDBValue()
+m["post_title"].SetInternalValue("post_title", "AString")
+m["post_excerpt"] = a.NewDBValue()
+m["post_excerpt"].SetInternalValue("post_excerpt", "AString")
+m["post_status"] = a.NewDBValue()
+m["post_status"].SetInternalValue("post_status", "AString")
+m["comment_status"] = a.NewDBValue()
+m["comment_status"].SetInternalValue("comment_status", "AString")
+...
+m["to_ping"] = a.NewDBValue()
+m["to_ping"].SetInternalValue("to_ping", "AString")
+m["pinged"] = a.NewDBValue()
+m["pinged"].SetInternalValue("pinged", "AString")
+m["post_modified"] = a.NewDBValue()
+m["post_modified"].SetInternalValue("post_modified", "2016-01-01 10:50:23")
+...
+m["post_mime_type"] = a.NewDBValue()
+m["post_mime_type"].SetInternalValue("post_mime_type", "AString")
+m["comment_count"] = a.NewDBValue()
+m["comment_count"].SetInternalValue("comment_count", strconv.Itoa(999))
+
+err := o.FromDBValueMap(m)
+if err != nil {
+//handle
+}
+_, err = o.Create()
+```
+
