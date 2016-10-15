@@ -44,12 +44,27 @@ type MysqlValue struct {
 It is used like this in the `Query(string)` function:
 
 ```go
-res := make(map[string]DBValue)
-for i, col := range values {
-	k := columns[i]
-	res[k] = a.NewDBValue()
-	res[k].SetInternalValue(k, string(col))
+columns, err := rows.Columns()
+if err != nil {
+	return nil, err
 }
-*results = append(*results, res)
+values := make([]sql.RawBytes, len(columns))
+scanArgs := make([]interface{}, len(values))
+for i := range values {
+	scanArgs[i] = &values[i]
+}
+for rows.Next() {
+	err = rows.Scan(scanArgs...)
+	if err != nil {
+		return nil, err
+	}
+	res := make(map[string]DBValue)
+	for i, col := range values {
+		k := columns[i]
+		res[k] = a.NewDBValue()
+		res[k].SetInternalValue(k, string(col))
+	}
+	*results = append(*results, res)
+}
 ```
 
