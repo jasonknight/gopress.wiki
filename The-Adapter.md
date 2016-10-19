@@ -68,3 +68,17 @@ for rows.Next() {
 }
 ```
 
+## LogFilter
+
+Logging the SQL inside your app is pretty essential to diagnosing a problem, so the logging system is abstracted onto `io.Writer` which you can provide. You can set each log type to a different `io.writer` and further you can supply a log filter if you need to reduce log spam trying to track something down.
+
+```go
+a.SetLogFilter(func (tag string,val string) string {
+    if tag == `INFO` || tag == `DEBUG` {
+        return ``
+    }
+    return val
+})  
+```
+
+If you want to filter out everything, you can also `a.SetInfoLog(ioutil.Discard)` etc. The filter is really there only if you want to do something fancy, like match with a regex etc.
